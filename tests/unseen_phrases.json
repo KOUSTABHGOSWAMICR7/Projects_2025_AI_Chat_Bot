@@ -1,0 +1,184 @@
+{
+    "known": {
+        "greeting": [
+            "hello there",
+            "hey bot",
+            "good morning to you",
+            "hi, good afternoon",
+            "hey, good evening"
+        ],
+        "how_are_you": [
+            "how are you doing today",
+            "hey how are you",
+            "how have you been lately",
+            "is everything going well",
+            "how are things, are you well"
+        ],
+        "goodbye": [
+            "ok bye",
+            "I am going now, bye",
+            "see you tomorrow",
+            "I have to leave now",
+            "alright, goodbye then"
+        ],
+        "thanks": [
+            "thank you very much",
+            "ok thanks",
+            "thanks for the help",
+            "thanks, that helped a lot",
+            "cool, thank you"
+        ],
+        "identity": [
+            "so who are you exactly",
+            "are you a human or a robot",
+            "who is your creator",
+            "what is your name bot",
+            "am I talking to a real person"
+        ],
+        "help": [
+            "what are you able to do",
+            "what can you help me with",
+            "which topics can I ask about",
+            "what else can you do",
+            "what kind of things can I ask"
+        ],
+        "programming": [
+            "can you explain what programming is",
+            "what is meant by coding",
+            "what do programmers do",
+            "what does it mean to write code",
+            "explain what software development is"
+        ],
+        "learn": [
+            "how should I start learning to code",
+            "best course for learning programming",
+            "how can a beginner learn coding",
+            "I am a beginner, where do I start with programming",
+            "what is a good way to learn coding"
+        ],
+        "python": [
+            "can you tell me about python",
+            "what is python good for",
+            "should I use python",
+            "is python hard to learn",
+            "why do people like python"
+        ],
+        "java": [
+            "can you explain java",
+            "where is java used",
+            "what is spring boot used for",
+            "why do companies use java",
+            "is java still popular"
+        ],
+        "git": [
+            "how does git work",
+            "how do I create a branch",
+            "what is github used for",
+            "how do I merge a branch",
+            "how do I undo my last commit"
+        ],
+        "database": [
+            "can you explain what a database is",
+            "what is the difference between mongodb and postgresql",
+            "how do databases store data",
+            "what is a foreign key in sql",
+            "when should I use sql"
+        ],
+        "api": [
+            "can you explain what an api is",
+            "what does a rest api do",
+            "how do I send a post request",
+            "what is the purpose of an api",
+            "what happens in an http request"
+        ],
+        "data_structures": [
+            "how does a linked list work",
+            "explain binary search",
+            "what is a tree in data structures",
+            "when should I use a hash map",
+            "what is the difference between a stack and a queue"
+        ],
+        "machine_learning": [
+            "how does a neural network learn",
+            "is machine learning the same as ai",
+            "what is deep learning used for",
+            "how do computers learn from data",
+            "how was this chatbot trained"
+        ],
+        "debugging": [
+            "why does my code crash",
+            "there is a bug in my program",
+            "my code gives an error",
+            "I keep getting errors when I run my code",
+            "help, my program keeps crashing"
+        ],
+        "practice": [
+            "can you give me a problem to practice",
+            "give me an interview question",
+            "I want a coding challenge",
+            "another coding exercise please",
+            "give me a hard coding problem"
+        ],
+        "time": [
+            "can you tell me the time",
+            "what is the date",
+            "what day is today",
+            "what is the time right now",
+            "do you have the time"
+        ],
+        "joke": [
+            "do you know a joke",
+            "tell me another joke",
+            "make me laugh please",
+            "got any good jokes",
+            "say something that will make me laugh"
+        ]
+    },
+    "unknown": [
+        "what is the weather in Delhi",
+        "who won the match yesterday",
+        "asdfgh qwerty",
+        "order me a pizza",
+        "what is the capital of France",
+        "play some music",
+        "how much does a car cost",
+        "translate this to Hindi",
+        "book a flight to Mumbai",
+        "which movie should I watch",
+        "how do I cook rice",
+        "who is the prime minister of India",
+        "my stomach hurts",
+        "sell my shares",
+        "what should I wear to a wedding",
+        "how tall is Mount Everest",
+        "recommend a restaurant near me",
+        "what is the price of gold",
+        "turn off the lights",
+        "who wrote Hamlet",
+        "my phone battery is dead",
+        "how do I lose weight",
+        "when is Diwali",
+        "call my mother",
+        "what is the meaning of life",
+        "how many people live in Kolkata",
+        "set an alarm for six",
+        "is it going to rain",
+        "write me a poem",
+        "where is my order",
+        "how far is the moon",
+        "what is a good gift for my sister",
+        "who painted the Mona Lisa",
+        "is the bank open today",
+        "how do I fix a leaking tap",
+        "best phone under 20000",
+        "I am hungry",
+        "tell me about Cristiano Ronaldo",
+        "what is photosynthesis",
+        "can dogs eat chocolate",
+        "how old is the Taj Mahal",
+        "open the door",
+        "what is the exchange rate",
+        "how do I grow tomatoes",
+        "tell me a bedtime story"
+    ]
+}

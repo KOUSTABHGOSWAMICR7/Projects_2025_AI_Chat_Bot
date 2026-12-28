@@ -1,30 +1,381 @@
 {
-    "intents": [{
+    "intents": [
+        {
             "tag": "greeting",
-            "patterns": ["Hi", "How are you", "Is anyone there?", "Hello", "Good day", "Whats up", "Hey", "greetings"],
-            "responses": ["Hello!", "Good to see you again!", "Hi there, how can I help?"]
+            "patterns": [
+                "Hi",
+                "Hello",
+                "Hey",
+                "Hey there",
+                "Hi there",
+                "Good morning",
+                "Good evening",
+                "Good afternoon",
+                "Greetings",
+                "Hello bot",
+                "Is anyone there?",
+                "Whats up",
+                "Nice to meet you"
+            ],
+            "responses": [
+                "Hello! What would you like to know?",
+                "Hi there, how can I help?",
+                "Hey! Ask me something about programming."
+            ]
+        },
+        {
+            "tag": "how_are_you",
+            "patterns": [
+                "How are you",
+                "How are you doing",
+                "How is it going",
+                "How are you today",
+                "Are you okay",
+                "How have you been",
+                "How do you feel"
+            ],
+            "responses": [
+                "I'm doing well, thanks. What can I help you with?",
+                "All good here. What are you working on?"
+            ]
         },
         {
             "tag": "goodbye",
-            "patterns": ["cya", "See you later", "Goodbye", "I am Leaving", "Have a Good day", "bye", "cao", "see ya"],
-            "responses": ["Sad to see you go :(", "Talk to you later", "Goodbye!"]
+            "patterns": [
+                "Bye",
+                "Goodbye",
+                "See you later",
+                "See ya",
+                "cya",
+                "I am leaving",
+                "I have to go",
+                "I am going now",
+                "Talk to you later",
+                "Good night",
+                "Catch you later",
+                "Bye for now",
+                "Take care"
+            ],
+            "responses": [
+                "Goodbye!",
+                "Talk to you later. Good luck with your code!",
+                "See you. Come back any time."
+            ]
+        },
+        {
+            "tag": "thanks",
+            "patterns": [
+                "Thanks",
+                "Thank you",
+                "Thank you so much",
+                "Thanks a lot",
+                "That was helpful",
+                "That helped me",
+                "I appreciate it",
+                "Great, thanks",
+                "Cheers",
+                "Many thanks",
+                "You are very helpful"
+            ],
+            "responses": [
+                "You're welcome!",
+                "Happy to help.",
+                "Any time."
+            ]
+        },
+        {
+            "tag": "identity",
+            "patterns": [
+                "Who are you",
+                "What are you",
+                "Are you a robot",
+                "Are you human",
+                "Are you a real person",
+                "What is your name",
+                "Who made you",
+                "Who created you",
+                "Who built you",
+                "Tell me about yourself",
+                "Are you an AI"
+            ],
+            "responses": [
+                "I'm a small chatbot built by Koustabh Goswami. A neural network works out what your message is about, and I pick the answer.",
+                "I'm a bot, not a person. Koustabh Goswami built me with PyTorch and Flask."
+            ]
+        },
+        {
+            "tag": "help",
+            "patterns": [
+                "Help",
+                "What can you do",
+                "What can I ask you",
+                "How can you help me",
+                "What do you know",
+                "What topics do you know",
+                "Show me what you can do",
+                "I need help",
+                "What are your features",
+                "Give me some options",
+                "What questions can you answer"
+            ],
+            "responses": [
+                "I can explain programming, Python, Java, Git, databases, APIs, data structures and machine learning. I can also give you a coding problem or tell you the time."
+            ]
         },
         {
             "tag": "programming",
-            "patterns": ["What is progamming?", "What is coding?", "Tell me about programming", "Tell me about coding", "What is software development?"],
-            "responses": ["Programming, coding or software development, means writing computer code to automate tasks.", "Programming is telling a computer what to do."]
-        },
-        {
-            "tag": "resource",
-            "patterns": ["Where can I learn to code?", "Best way to learn to code", "How can I learn programming", "Good programming resources",
-                "Can you recommend good coding resources?"
+            "patterns": [
+                "What is programming",
+                "What is coding",
+                "Tell me about programming",
+                "Tell me about coding",
+                "What is software development",
+                "Explain programming to me",
+                "What does a programmer do",
+                "What does a software developer do",
+                "What does coding mean",
+                "Define programming",
+                "What is computer code"
             ],
-            "responses": ["Check out the NeuralNine YouTube channel and The Python Bible series (7 in 1)."]
+            "responses": [
+                "Programming means writing instructions that a computer can follow, usually to automate a task or solve a problem.",
+                "Programming is telling a computer what to do, step by step, in a language it understands."
+            ]
         },
         {
-            "tag": "stocks",
-            "patterns": ["What are my stocks?", "Which stocks do I own?", "Show my stock portfolio"],
-            "responses": ["Here are your stocks!"]
+            "tag": "learn",
+            "patterns": [
+                "Where can I learn to code",
+                "What is the best way to learn to code",
+                "How can I learn programming",
+                "How do I start coding",
+                "Recommend good coding resources",
+                "Good programming resources",
+                "How do I become a developer",
+                "Which course should I take to learn coding",
+                "Best website to learn programming",
+                "I want to learn programming",
+                "How do beginners start programming",
+                "Suggest a tutorial for beginners"
+            ],
+            "responses": [
+                "Pick one language, learn the basics, and build something small in the first week. freeCodeCamp and the official Python tutorial are both free.",
+                "Start with the basics of one language, then practise by building small projects. You will learn more from finishing one project than from watching ten courses."
+            ]
+        },
+        {
+            "tag": "python",
+            "patterns": [
+                "What is Python",
+                "Tell me about Python",
+                "Why should I use Python",
+                "What is Python used for",
+                "Is Python easy",
+                "Explain Python",
+                "Python language",
+                "Why is Python popular",
+                "What can I build with Python",
+                "Is Python good"
+            ],
+            "responses": [
+                "Python is a programming language that is easy to read. People use it for websites, automation, data work and machine learning. I'm written in it too."
+            ]
+        },
+        {
+            "tag": "java",
+            "patterns": [
+                "What is Java",
+                "Tell me about Java",
+                "Why should I use Java",
+                "What is Java used for",
+                "Explain Java",
+                "Java language",
+                "Why is Java popular",
+                "What is Spring Boot",
+                "Tell me about Spring Boot",
+                "What is the JVM",
+                "What can I build with Java"
+            ],
+            "responses": [
+                "Java is a typed language that runs on the Java Virtual Machine, so the same program works on many systems. Banks and large companies use it for their backends, often with Spring Boot."
+            ]
+        },
+        {
+            "tag": "git",
+            "patterns": [
+                "What is Git",
+                "Tell me about Git",
+                "What is GitHub",
+                "What is version control",
+                "How do I commit changes",
+                "What is a branch",
+                "How do I push my code",
+                "Explain git",
+                "What is a merge conflict",
+                "How do I undo a commit",
+                "Why use Git",
+                "What is a pull request"
+            ],
+            "responses": [
+                "Git saves the history of your code, so you can go back to any version and work with others without overwriting their changes. GitHub is a website that hosts Git projects."
+            ]
+        },
+        {
+            "tag": "database",
+            "patterns": [
+                "What is a database",
+                "What is SQL",
+                "Tell me about databases",
+                "What is a primary key",
+                "What is MongoDB",
+                "What is PostgreSQL",
+                "Explain SQL",
+                "What is a table in a database",
+                "Difference between SQL and NoSQL",
+                "How do I store data",
+                "What is an index in SQL",
+                "What is a join"
+            ],
+            "responses": [
+                "A database stores data so programs can find and change it quickly. SQL databases such as PostgreSQL use tables, while NoSQL databases such as MongoDB often store documents."
+            ]
+        },
+        {
+            "tag": "api",
+            "patterns": [
+                "What is an API",
+                "Tell me about APIs",
+                "What is a REST API",
+                "Explain REST",
+                "How do APIs work",
+                "What is an endpoint",
+                "What is JSON",
+                "What does API mean",
+                "How do two programs talk to each other",
+                "What is a GET request",
+                "What is a POST request",
+                "What is an HTTP request"
+            ],
+            "responses": [
+                "An API is a set of rules that lets one program ask another for something. A web page asks this chatbot for an answer through one: it sends your message as JSON and gets JSON back."
+            ]
+        },
+        {
+            "tag": "data_structures",
+            "patterns": [
+                "What is a data structure",
+                "Tell me about data structures",
+                "What is an array",
+                "What is a linked list",
+                "What is a stack",
+                "What is a queue",
+                "What is a hash map",
+                "What is a binary tree",
+                "Explain data structures",
+                "What is an algorithm",
+                "What is a graph",
+                "What is binary search",
+                "What is recursion"
+            ],
+            "responses": [
+                "A data structure is a way to organise data so you can use it efficiently. An array is fast to read by position, a hash map is fast to look up by key, and a stack gives back the last thing you put in."
+            ]
+        },
+        {
+            "tag": "machine_learning",
+            "patterns": [
+                "What is machine learning",
+                "What is AI",
+                "What is artificial intelligence",
+                "What is a neural network",
+                "Tell me about machine learning",
+                "How do neural networks work",
+                "What is deep learning",
+                "Explain machine learning",
+                "What is PyTorch",
+                "How were you trained",
+                "How do you understand me",
+                "How does this chatbot work"
+            ],
+            "responses": [
+                "In machine learning, a program learns patterns from examples instead of following fixed rules. I was trained this way: a neural network saw example phrases for each topic and learned to match new messages to them."
+            ]
+        },
+        {
+            "tag": "debugging",
+            "patterns": [
+                "My code does not work",
+                "How do I fix a bug",
+                "I have an error",
+                "How do I debug",
+                "My program crashes",
+                "I am stuck on a bug",
+                "What is debugging",
+                "My code is broken",
+                "How do I find the problem in my code",
+                "I keep getting an error message",
+                "Why is my code failing"
+            ],
+            "responses": [
+                "Read the error message from the last line up, and find the first line that is in your own file. Then make the smallest example that still fails, and print or step through the values there."
+            ]
+        },
+        {
+            "tag": "practice",
+            "patterns": [
+                "Give me a coding problem",
+                "I want to practice",
+                "Give me a challenge",
+                "Coding interview question",
+                "Give me an exercise",
+                "Practice problem please",
+                "Test my coding skills",
+                "Give me a problem to solve",
+                "I want to prepare for interviews",
+                "Another problem",
+                "Give me something to code"
+            ],
+            "responses": [
+                "Try this one:",
+                "Here's one for you:"
+            ]
+        },
+        {
+            "tag": "time",
+            "patterns": [
+                "What time is it",
+                "What is the time",
+                "Tell me the time",
+                "Current time",
+                "What is the date today",
+                "What day is it",
+                "What is todays date",
+                "Tell me the date",
+                "Do you know what time it is",
+                "Which day is today"
+            ],
+            "responses": [
+                "Let me check."
+            ]
+        },
+        {
+            "tag": "joke",
+            "patterns": [
+                "Tell me a joke",
+                "Make me laugh",
+                "Say something funny",
+                "Do you know any jokes",
+                "Another joke",
+                "I want to hear a joke",
+                "Tell me something funny",
+                "Be funny",
+                "Programming joke"
+            ],
+            "responses": [
+                "There are 10 kinds of people: those who understand binary and those who don't.",
+                "Why do programmers prefer dark mode? Because light attracts bugs.",
+                "A SQL query walks into a bar, goes up to two tables and asks: may I join you?"
+            ]
         }
     ]
 }

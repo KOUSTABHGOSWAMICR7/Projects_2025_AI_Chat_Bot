@@ -1,19 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Chatbot</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
 </head>
 
 <body>
-    <h2>AI Chatbot!</h2>
-    <div class="chatbox" id="chatbox"></div>
+    <main>
+        <h1>AI Chatbot</h1>
+        <div id="chatbox" class="chatbox" role="log" aria-live="polite">
+            <p class="message bot">Hi! I can explain programming topics, give you a coding problem or tell you the time. What would you like to know?</p>
+        </div>
 
-    <div class="input-area">
-        <input type="text" id="userInput" placeholder="Type your message">
-        <button onclick="sendMessage()">Send</button>
-    </div>
+        <div id="suggestions" class="suggestions">
+            <button type="button">What is an API?</button>
+            <button type="button">How do I fix a bug?</button>
+            <button type="button">Give me a coding problem</button>
+            <button type="button">Tell me a joke</button>
+        </div>
+
+        <form id="chat-form">
+            <input id="user-input" placeholder="Type your message" aria-label="Message" maxlength="{{ max_length }}" autocomplete="off" autofocus required>
+            <button>Send</button>
+        </form>
+    </main>
 
     <script src="{{ url_for('static', filename='chat.js') }}"></script>
 </body>

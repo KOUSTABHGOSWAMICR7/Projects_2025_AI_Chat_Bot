@@ -1,171 +1,80 @@
 # AI Chatbot
 
-A neural network-based conversational chatbot built with PyTorch and served via a Flask web application. The chatbot classifies user messages into predefined intents and responds accordingly. It also supports function mappings — allowing specific intents to trigger real Python functions (like fetching live data) alongside a text response.
+A chatbot that works out what a message is about with a neural network I trained in PyTorch, then answers it. It has a web page built with Flask and can also run in the terminal.
 
----
+![A conversation with the chatbot](docs/chat.png)
 
-## Project Structure
+It knows 19 topics, such as programming, Python, Java, Git, databases and APIs. It can also give you a coding problem, tell a joke or tell you the time.
 
-```
-├── main.py              # Core chatbot logic — model definition, training, inference
-├── app.py               # Flask web server — API routes and UI serving
-├── intents.json         # Intent definitions — patterns and responses
-├── dimensions.json      # Saved model metadata — input/output sizes
-├── chatbot_model.pth    # Pre-trained model weights
-└── templates/
-    └── index.html       # Chat web interface
-```
+## How well it works
 
----
+I tested it on phrases that are not in its training data:
 
-## How It Works
+| Test | Result |
+|---|---|
+| New ways of asking about its 19 topics | 91 of 95 answered correctly |
+| Questions it knows nothing about, such as the weather | 45 of 45 turned down with "I don't know" |
 
-### 1. Intent Classification
-The chatbot reads `intents.json`, which defines a set of **tags** (intent categories). Each tag has:
-- **patterns** — example phrases a user might type
-- **responses** — possible replies the bot picks from randomly
+These phrases are in [`tests/unseen_phrases.json`](tests/unseen_phrases.json). I wrote them myself and adjusted the list of common words after the first runs, so real users will get lower numbers. On the last 34 phrases, written after those adjustments, it got 33 right.
 
-### 2. NLP Preprocessing
-When a user sends a message, it goes through:
-- **Tokenization** — splitting the sentence into individual words using NLTK
-- **Lemmatization** — reducing words to their base form (e.g. "running" → "run")
-- **Bag of Words** — converting the processed words into a binary vector against the full vocabulary
+## How it works
 
-### 3. Neural Network Model
-The model is a 3-layer feedforward neural network (MLP) defined in `main.py`:
+1. **Words to stems.** "How do I start coding?" becomes `how`, `do`, `i`, `start`, `code`, so "coding" and "code" count as the same word.
+2. **Stems to numbers.** The message becomes a list with a 1 for each word the bot knows and a 0 for the rest. This is called a bag of words.
+3. **The network scores each topic.** It has two hidden layers of 128 and 64 neurons, with dropout so it does not just memorise the examples.
+4. **The bot answers, or says it does not know.** It stays silent on a topic if most of the telling words are new to it, or if the network is less than 60% sure.
 
-```
-Input Layer  →  128 neurons (ReLU + Dropout)
-Hidden Layer →  64 neurons  (ReLU + Dropout)
-Output Layer →  N neurons   (one per intent)
-```
+Some topics also run a Python function. Asking for the time or a coding problem adds a live result to the answer.
 
-It uses `CrossEntropyLoss` and the `Adam` optimizer during training.
+It picks from answers written in `intents.json`. It does not write its own sentences, as ChatGPT does.
 
-### 4. Function Mappings
-Certain intents can be wired to Python functions. For example, the `stocks` intent triggers `get_stocks()`, which prints a random selection of stocks. This makes the chatbot easily extendable to real actions like querying APIs, databases, or external services.
+## Run it
 
-### 5. Web Interface
-`app.py` spins up a Flask server with two routes:
-- `GET /` — serves the chat UI (`index.html`)
-- `POST /get_response` — accepts a JSON message and returns the bot's response
-
----
-
-## Prerequisites
-
-Make sure you have Python 3.8+ installed. Then install the required packages:
+You need Python 3.10 or newer.
 
 ```bash
-pip install flask torch nltk numpy
+git clone https://github.com/KOUSTABHGOSWAMICR7/Projects_2025_AI_Chat_Bot.git
+cd Projects_2025_AI_Chat_Bot
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
 ```
 
-NLTK data is downloaded automatically on first run, but you can also do it manually:
+On Mac or Linux, use `source .venv/bin/activate` for the fourth line.
 
-```python
-import nltk
-nltk.download('punkt_tab')
-nltk.download('wordnet')
-nltk.download('omw-1.4')
-```
+Open <http://localhost:5000>. The trained model is included, so it works straight away. To chat in the terminal instead, run `python chat.py`.
 
----
+## Teach it something new
 
-## Running the App
+1. Add a topic to `intents.json`, with example phrases and answers:
 
-Since the model is already trained and saved (`chatbot_model.pth` and `dimensions.json` are included), you can start the web app directly.
+   ```json
+   {
+       "tag": "docker",
+       "patterns": ["What is Docker", "What is a container", "Explain Docker"],
+       "responses": ["Docker packs an app with everything it needs, so it runs the same everywhere."]
+   }
+   ```
+
+2. Run `python train.py`. It takes a few seconds, saves the new model and prints the test results.
+
+To run a Python function for a topic, add it to `ACTIONS` in `actions.py`.
+
+## Tests
 
 ```bash
-flask --app app run --debug
+pip install -r requirements-dev.txt
+pytest
 ```
 
-Then open your browser and go to:
+## Files
 
-```
-http://127.0.0.1:5000
-```
-
-The chatbot will be live and ready to chat.
-
-> **Why `--debug`?**
-> Debug mode does two things: it enables the **auto-reloader**, which automatically restarts the Flask server whenever you edit a file (so you don't have to stop and restart manually after every change), and it activates the **interactive debugger** in the browser if an error occurs, showing you the full traceback. This is particularly useful here since the chatbot loads the model and parses intents at startup — if something goes wrong, you'll see exactly where. Never use `--debug` in a production deployment.
-
----
-
-## Training the Model (Optional)
-
-If you want to retrain the model from scratch — for example after modifying `intents.json` — run:
-
-```bash
-python main.py
-```
-
-This will:
-1. Parse `intents.json` and build the vocabulary
-2. Prepare the training data (bag-of-words vectors)
-3. Train the neural network for 100 epochs
-4. Save the updated model to `chatbot_model.pth` and `dimensions.json`
-
-You can adjust training parameters directly in `main.py`:
-
-```python
-assistant.train_model(batch_size=8, lr=0.001, epochs=100)
-```
-
----
-
-## Supported Intents
-
-| Intent | Example Phrases | Action |
-|---|---|---|
-| `greeting` | "Hi", "Hello", "Hey" | Text response |
-| `goodbye` | "Bye", "See you later", "cya" | Text response |
-| `programming` | "What is coding?", "Tell me about programming" | Text response |
-| `resource` | "Where can I learn to code?" | Text response |
-| `stocks` | "What are my stocks?", "Show my stock portfolio" | Triggers `get_stocks()` + text response |
-
----
-
-## Adding New Intents
-
-Open `intents.json` and add a new intent block:
-
-```json
-{
-    "tag": "your_intent_name",
-    "patterns": ["Example phrase 1", "Example phrase 2"],
-    "responses": ["Your bot reply here"]
-}
-```
-
-If you want the intent to trigger a Python function, add a mapping in `app.py`:
-
-```python
-assistant = ChatbotAssistant("intents.json", function_mappings={
-    "stocks": get_stocks,
-    "your_intent_name": your_function
-})
-```
-
-Then retrain the model by running `python main.py`.
-
----
-
-## Running in Terminal Mode (Without Flask)
-
-You can also chat with the bot directly in your terminal without starting the web server:
-
-```bash
-python main.py
-```
-
-When prompted, type your message and press Enter. Type `/quit` to exit.
-
----
-
-## Tech Stack
-
-- **PyTorch** — neural network model training and inference
-- **NLTK** — natural language preprocessing (tokenization, lemmatization)
-- **Flask** — web server and REST API
-- **NumPy** — data preparation and array handling
+| File | What it does |
+|---|---|
+| `chatbot.py` | The network, and turning a message into an answer |
+| `train.py` | Trains the network and tests it on new phrases |
+| `actions.py` | Functions that add live results to an answer |
+| `app.py` | The website |
+| `chat.py` | The terminal version |
+| `intents.json` | The topics, example phrases and answers |
