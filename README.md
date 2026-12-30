@@ -2,7 +2,7 @@
 
 A chatbot that works out what a message is about with a neural network I trained in PyTorch, then answers it. It has a web page built with Flask and can also run in the terminal.
 
-![A conversation with the chatbot](docs/chat.png)
+![The chatbot explains Git, says it does not know the weather, and gives a coding problem](docs/demo.gif)
 
 It knows 19 topics, such as programming, Python, Java, Git, databases and APIs. It can also give you a coding problem, tell a joke or tell you the time.
 
